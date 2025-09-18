@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://hjalmtyr.github.io/forrit25/Angel/rainingPoints.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Rignandi punktar</title>
+
+<script id="vertex-shader" type="x-shader/x-vertex">
+uniform float time;
+attribute vec4 vPosition;
+
+varying vec4 vColor;
+
+void main()
+{
+	gl_PointSize = 3.0;
+    vec4 tpos = vPosition;
+
+    tpos.y = 1.0 - mod(0.001*time + tpos.y+1.0, 2.0);
+    if (tpos.x > -0.5 && tpos.x < -0.33) {
+        vColor = vec4(1.0, 0.0, 0.0, 1.0);
+    }
+    if (tpos.y > -0.1 && tpos.y < 0.1) {
+        vColor = vec4(1.0, 0.0, 0.0, 1.0);
+    }
+    //top-left blue
+    if (tpos.x > -1.0 && tpos.x < -0.6 
+        && tpos.y > 0.2 && tpos.y < 1.0 ) {
+        vColor = vec4(0.0, 0.0, 1.0, 1.0);
+    }
+    //bottom-left blue
+    if (tpos.x > -1.0 && tpos.x < -0.6 
+        && tpos.y < -0.2 && tpos.y > -1.0 ) {
+        vColor = vec4(0.0, 0.0, 1.0, 1.0);
+    }
+    //bottom-right blue
+    if (tpos.x > -0.2 && tpos.x < 1.0 
+        && tpos.y < -0.2 && tpos.y > -1.0 ) {
+        vColor = vec4(0.0, 0.0, 1.0, 1.0);
+    }
+    //top-right blue
+    if (tpos.x > -0.2 && tpos.x < 1.0 
+        && tpos.y > 0.2 && tpos.y < 1.0 ) {
+        vColor = vec4(0.0, 0.0, 1.0, 1.0);
+    }
+
+    gl_Position = tpos;
+    
+}
+</script>
+
+<script id="fragment-shader" type="x-shader/x-fragment">
+precision mediump float;
+varying vec4 vColor;
+
+void main()
+{
+    gl_FragColor = vColor;
+}
+</script>
+
+<script type="text/javascript" src="./Rignandi punktar_files/webgl-utils.js"></script>
+<script type="text/javascript" src="./Rignandi punktar_files/initShaders.js"></script>
+<script type="text/javascript" src="./Rignandi punktar_files/MV.js"></script>
+<script type="text/javascript" src="./Rignandi punktar_files/rainingPoints.js"></script>
+</head>
+
+<body>
+<canvas id="gl-canvas" width="750" height="540">
+
+
+</canvas></body></html>
